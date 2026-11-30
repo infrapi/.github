@@ -53,7 +53,8 @@ Each one stands alone. Together, they are a platform.
 | 🛡️ | **[Kayra](https://github.com/infrapi/kayra)** | `v0.16.0` preview | Identity, namespaces and RBAC for your platform. Who callers are, which tenant they act in, what they may do there, and which APIs each tenant is subscribed to. · [Docs](https://infrapi.io/products/kayra/) |
 | 🔌 | **[tofu-api](https://github.com/infrapi/tofu-api)** | `v0.14.0` early | Any OpenTofu or Terraform provider as a REST API. An OpenAPI contract generated from the provider's schemas, rules in one YAML file per provider, no code per resource. · [Docs](https://infrapi.io/products/tofu-api/) |
 | 🤖 | **[Ülgen](https://github.com/infrapi/ulgen)** | `v0.8.0` early | One MCP endpoint for AI agents, authorized per tenant by Kayra. Several MCP servers behind it, every tool scoped to a tenant, every call checked against Kayra and made with the tenant's credential. · [Docs](https://infrapi.io/products/ulgen/) |
-| 🧱 | **[lib](https://github.com/infrapi/lib)** | `v0.27.0` preview | The Go foundation of every InfraPI service. URL layout, auth, contract enforcement, RFC 9457 errors, metrics, tracing and Vault, shared by every service. · [Docs](https://infrapi.io/products/lib/) |
+| 🧱 | **[Kut](https://github.com/infrapi/kut)** | `v0.1.0` preview | The Go foundation of every InfraPI service. URL layout, auth, contract enforcement, RFC 9457 errors, metrics, tracing and Vault, shared by every service. · [Docs](https://infrapi.io/products/kut/) |
+>>>>>>> b67606a (docs: lib is Kut)
 
 ## How it fits together
 
@@ -62,13 +63,13 @@ Each one stands alone. Together, they are a platform.
                   │  bearer token · REST · OpenAPI · MCP   (one endpoint, checked per tenant by Kayra)
                   ▼
  APIs         tofu-api ─┬─ Your services   ──►  Kayra
-              (any      │  (built on lib)       may this caller do this?
+              (any      │  (built on Kut)       may this caller do this?
               provider) │                       identity · namespaces · RBAC · API catalog
                   │  provider plugin protocol · credentials per namespace from Vault
                   ▼
  Products     AWS · Grafana · …any provider
 
- Foundation   lib — URL layout, auth, contracts, errors, metrics, tracing, Vault
+ Foundation   Kut — URL layout, auth, contracts, errors, metrics, tracing, Vault
 ```
 
 Every API shares one surface:
@@ -113,7 +114,7 @@ curl -X POST :8080/aws/v1/namespaces/acme/instance \
 ## Why InfraPI
 
 - **Composable** — adopt one piece at a time: tofu-api alone in front of one
-  product, Kayra for tenancy and RBAC, ulgen for AI agents, lib for your own services.
+  product, Kayra for tenancy and RBAC, ulgen for AI agents, Kut for your own services.
 - **Contract-first** — every API serves its OpenAPI contract and rejects any
   request that does not match it, before a handler runs.
 - **Multi-tenant by design** — namespaces are the tenants. With tofu-api each
@@ -136,5 +137,5 @@ fork it, open an issue or send a pull request:
 [Kayra](https://github.com/infrapi/kayra/issues) ·
 [tofu-api](https://github.com/infrapi/tofu-api/issues) ·
 [ulgen](https://github.com/infrapi/ulgen/issues) ·
-[lib](https://github.com/infrapi/lib/issues) ·
+[Kut](https://github.com/infrapi/kut/issues) ·
 [docs](https://github.com/infrapi/docs).
