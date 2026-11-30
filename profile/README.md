@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>Self-service infrastructure, as APIs.</strong><br>
-  Open source · MIT · Internal developer platform
+  Open source · Apache 2.0 · Internal developer platform
 </p>
 
 <p align="center">
@@ -131,7 +131,7 @@ curl -X POST :8080/aws/v1/namespaces/acme/instance \
 
 ## Contributing
 
-Every InfraPI product is developed in the open under the MIT license. Use it,
+Every InfraPI product is developed in the open under the Apache 2.0 license. Use it,
 fork it, open an issue or send a pull request:
 [Kayra](https://github.com/infrapi/kayra/issues) ·
 [tofu-api](https://github.com/infrapi/tofu-api/issues) ·
