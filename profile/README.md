@@ -25,7 +25,7 @@ contract enforced on every request — so a portal, a CLI or a pipeline creates
 what it needs without a ticket.
 
 ```bash
-$ tofu-api serve -config aws.yaml
+$ mergen serve -config aws.yaml
 
 $ curl -X POST localhost:8080/aws/v1/namespaces/acme/instance \
     -H 'Authorization: Bearer …' \
@@ -50,9 +50,10 @@ Each one stands alone. Together, they are a platform.
 
 | | Product | | What it does |
 |---|---|---|---|
-| 🛡️ | **[Kayra](https://github.com/infrapi/kayra)** | `v0.17.0` preview | Identity, namespaces and RBAC for your platform. Who callers are, which tenant they act in, what they may do there, and which APIs each tenant is subscribed to. · [Docs](https://infrapi.io/products/kayra/) |
-| 🔌 | **[tofu-api](https://github.com/infrapi/tofu-api)** | `v0.15.0` early | Any OpenTofu or Terraform provider as a REST API. An OpenAPI contract generated from the provider's schemas, rules in one YAML file per provider, no code per resource. · [Docs](https://infrapi.io/products/tofu-api/) |
-| 🤖 | **[Ülgen](https://github.com/infrapi/ulgen)** | `v0.9.0` early | One MCP endpoint for AI agents, authorized per tenant by Kayra. Several MCP servers behind it, every tool scoped to a tenant, every call checked against Kayra and made with the tenant's credential. · [Docs](https://infrapi.io/products/ulgen/) |
+| 🛡️ | **[Kayra](https://github.com/infrapi/kayra)** | `v0.16.0` preview | Identity, namespaces and RBAC for your platform. Who callers are, which tenant they act in, what they may do there, and which APIs each tenant is subscribed to. · [Docs](https://infrapi.io/products/kayra/) |
+| 🔌 | **[Mergen](https://github.com/infrapi/mergen)** | `v0.1.0` early | Any OpenTofu or Terraform provider as a REST API. An OpenAPI contract generated from the provider's schemas, rules in one YAML file per provider, no code per resource. · [Docs](https://infrapi.io/products/mergen/) |
+| 🤖 | **[Ülgen](https://github.com/infrapi/ulgen)** | `v0.8.0` early | One MCP endpoint for AI agents, authorized per tenant by Kayra. Several MCP servers behind it, every tool scoped to a tenant, every call checked against Kayra and made with the tenant's credential. · [Docs](https://infrapi.io/products/ulgen/) |
+>>>>>>> 864ece9 (docs: tofu-api is Mergen)
 | 🧱 | **[Kut](https://github.com/infrapi/kut)** | `v0.1.0` preview | The Go foundation of every InfraPI service. URL layout, auth, contract enforcement, RFC 9457 errors, metrics, tracing and Vault, shared by every service. · [Docs](https://infrapi.io/products/kut/) |
 >>>>>>> b67606a (docs: lib is Kut)
 
@@ -62,7 +63,7 @@ Each one stands alone. Together, they are a platform.
  Callers      Portal · CLI · CI/CD · Scripts · AI agents ──MCP──► Ülgen
                   │  bearer token · REST · OpenAPI · MCP   (one endpoint, checked per tenant by Kayra)
                   ▼
- APIs         tofu-api ─┬─ Your services   ──►  Kayra
+ APIs         Mergen ─┬─ Your services   ──►  Kayra
               (any      │  (built on Kut)       may this caller do this?
               provider) │                       identity · namespaces · RBAC · API catalog
                   │  provider plugin protocol · credentials per namespace from Vault
@@ -98,7 +99,7 @@ resources:
 generated from the provider's schemas at start.
 
 ```bash
-systemctl enable --now tofu-api@aws
+systemctl enable --now mergen@aws
 # contract at /-/openapi/aws/v1.json
 # Swagger UI at /-/docs
 ```
@@ -113,11 +114,11 @@ curl -X POST :8080/aws/v1/namespaces/acme/instance \
 
 ## Why InfraPI
 
-- **Composable** — adopt one piece at a time: tofu-api alone in front of one
+- **Composable** — adopt one piece at a time: Mergen alone in front of one
   product, Kayra for tenancy and RBAC, ulgen for AI agents, Kut for your own services.
 - **Contract-first** — every API serves its OpenAPI contract and rejects any
   request that does not match it, before a handler runs.
-- **Multi-tenant by design** — namespaces are the tenants. With tofu-api each
+- **Multi-tenant by design** — namespaces are the tenants. With Mergen each
   one runs with its own credentials from Vault, so isolation comes from the
   credentials.
 - **Plain to operate** — single Go binaries, systemd units, RPM and DEB
@@ -135,7 +136,7 @@ curl -X POST :8080/aws/v1/namespaces/acme/instance \
 Every InfraPI product is developed in the open under the Apache 2.0 license. Use it,
 fork it, open an issue or send a pull request:
 [Kayra](https://github.com/infrapi/kayra/issues) ·
-[tofu-api](https://github.com/infrapi/tofu-api/issues) ·
+[Mergen](https://github.com/infrapi/mergen/issues) ·
 [ulgen](https://github.com/infrapi/ulgen/issues) ·
 [Kut](https://github.com/infrapi/kut/issues) ·
 [docs](https://github.com/infrapi/docs).
