@@ -54,7 +54,7 @@ Each one stands alone. Together, they are a platform.
 | 🔌 | **[Mergen](https://github.com/infrapi/mergen)** | `v0.1.0` early | Any OpenTofu or Terraform provider as a REST API. An OpenAPI contract generated from the provider's schemas, rules in one YAML file per provider, no code per resource. · [Docs](https://infrapi.io/products/mergen/) |
 | 🤖 | **[Ülgen](https://github.com/infrapi/ulgen)** | `v0.9.1` early | One MCP endpoint for AI agents, authorized per tenant by Kayra. Several MCP servers behind it, every tool scoped to a tenant, every call checked against Kayra and made with the tenant's credential. · [Docs](https://infrapi.io/products/ulgen/) |
 >>>>>>> 864ece9 (docs: tofu-api is Mergen)
-| 🧱 | **[Kut](https://github.com/infrapi/kut)** | `v0.2.0` preview | The Go foundation of every InfraPI service. URL layout, auth, contract enforcement, RFC 9457 errors, metrics, tracing and Vault, shared by every service. · [Docs](https://infrapi.io/products/kut/) |
+| 🧱 | **[Kut](https://github.com/infrapi/kut)** | `v0.2.1` preview | The Go foundation of every InfraPI service. URL layout, auth, contract enforcement, RFC 9457 errors, metrics, tracing and Vault, shared by every service. · [Docs](https://infrapi.io/products/kut/) |
 >>>>>>> b67606a (docs: lib is Kut)
 
 ## How it fits together
